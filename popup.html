@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>好采助手</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <header>
+    <img src="icons/hc_logo.png" alt="Logo">
+  </header>
+
+  <div class="card collector-card" id="collectorCard">
+    <div class="card-header collector-card-header">
+      <span class="card-title">
+        <img src="icons/icon48.png" class="title-icon" alt="解析">
+        链接解析
+      </span>
+      <span class="collector-platform-badge" id="collectorPlatformBadge">未识别</span>
+    </div>
+
+    <div class="collector-link-box">
+      <div class="collector-link-header">
+        <div class="collector-link-label">解析链接</div>
+        <button class="collector-link-action" id="collectorUseCurrentBtn" type="button">填入当前页</button>
+      </div>
+      <input type="text" class="collector-url-input" id="collectorUrlInput"
+        placeholder="支持直接粘贴分享链接或整段分享文案，例如小红书、抖音、X / Twitter">
+      <div class="collector-link-hint">
+        当前页面：
+        <span class="collector-link-value" id="collectorCurrentUrl">正在识别当前页面...</span>
+      </div>
+    </div>
+
+    <div class="collector-toolbar">
+      <button class="btn-primary collector-secondary-btn" id="collectorRefreshBtn">读取当前页</button>
+      <button class="btn-confirm collector-parse-btn" id="collectorParseBtn">一键解析</button>
+    </div>
+
+    <div class="collector-status" id="collectorStatus">
+      请打开支持页面的详情内容后，再点击一键解析。
+    </div>
+
+    <div class="collector-result empty" id="collectorResult">
+      <div class="collector-empty" id="collectorEmptyState">
+        这里会展示当前页面点击导入 Eagle 时将会使用的标题、备注、标签、图片和视频。
+      </div>
+      <div class="collector-result-body" id="collectorResultBody" hidden></div>
+    </div>
+
+    <div class="collector-actions" id="collectorActions" hidden>
+      <button class="btn-cancel" id="collectorDownloadBtn">下载全部</button>
+      <button class="btn-confirm" id="collectorEagleBtn">保存到 Eagle</button>
+    </div>
+  </div>
+
+  <!-- Card 1: Local Download -->
+  <div class="card" id="cardLocal">
+    <div class="card-header">
+      <span class="card-title">
+        <img src="icons/download.png" class="title-icon">
+        本地下载
+      </span>
+      <label class="toggle-switch">
+        <input type="checkbox" id="showLocalBtn" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Card 2: Eagle Import -->
+  <div class="card" id="cardEagle">
+    <div class="card-header">
+      <span class="card-title">
+        <img src="icons/eagle.png" class="title-icon">
+        导入到 Eagle
+      </span>
+      <label class="toggle-switch">
+        <input type="checkbox" id="showEagleBtn">
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="card-content" id="eagleSettings">
+      <div class="form-group">
+        <label>Eagle Token</label>
+        <div class="credential-display">
+          <span class="credential-value" id="eagleTokenDisplay">未设置</span>
+          <button class="edit-btn" id="editEagleTokenBtn">编辑</button>
+        </div>
+      </div>
+
+      <div class="form-group"
+        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <label style="margin: 0; font-size: 14px; font-weight: 500; color: #333;">为每个笔记创建独立的文件夹</label>
+        <label class="toggle-switch" style="transform: scale(0.8);">
+          <input type="checkbox" id="eagleCreateFolder">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="form-group"
+        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <label style="margin: 0; font-size: 14px; font-weight: 500; color: #333;">将笔记标签同步到 Eagle</label>
+        <label class="toggle-switch" style="transform: scale(0.8);">
+          <input type="checkbox" id="eagleAutoTag" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="form-group"
+        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <label style="margin: 0; font-size: 14px; font-weight: 500; color: #333;">将作者名同步到标签</label>
+        <label class="toggle-switch" style="transform: scale(0.8);">
+          <input type="checkbox" id="eagleAuthorTag">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="form-group">
+        <label>保存文件夹</label>
+
+        <!-- Folder List -->
+        <div class="list-container">
+          <div id="folderList">
+            <!-- Dynamic folders will be added here -->
+          </div>
+        </div>
+        <div class="help-text" style="margin-top: 8px; margin-bottom: 12px;">选中一个作为默认保存位置</div>
+
+        <button id="showAddFolderBtn" class="btn-primary">＋ 添加文件夹</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 3: Feishu Import -->
+  <div class="card" id="cardFeishu">
+    <div class="card-header">
+      <span class="card-title">
+        <img src="icons/feishu.png" class="title-icon">
+        同步到 飞书
+      </span>
+      <label class="toggle-switch">
+        <input type="checkbox" id="showFeishuBtn">
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="card-content" id="feishuSettings">
+      <div class="form-group">
+        <label>飞书凭证</label>
+        <div class="credential-display">
+          <div style="flex: 1;">
+            <div style="font-size: 12px; color: #999; margin-bottom: 4px;">App ID</div>
+            <span class="credential-value" id="feishuAppIdDisplay">未设置</span>
+          </div>
+          <button class="edit-btn" id="editFeishuCredsBtn">编辑</button>
+        </div>
+        <div class="help-text" id="helpFeishuCredsBtn"
+          style="color: #3370ff;padding: 0 4px;cursor: pointer;width: 99px;">开通飞书 API 权限</div>
+      </div>
+      <div class="form-group"
+        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <label style="margin: 0; font-size: 14px; font-weight: 500; color: #333;">将图片或视频同步到飞书</label>
+        <label class="toggle-switch" style="transform: scale(0.8);">
+          <input type="checkbox" id="feishuSyncMedia">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="form-group">
+        <label>多维表格链接</label>
+
+        <!-- Link List -->
+        <div class="list-container">
+          <div id="feishuList">
+            <!-- Dynamic links will be added here -->
+          </div>
+        </div>
+        <div class="help-text" style="margin-top: 8px; margin-bottom: 12px;">选中一个作为默认保存位置</div>
+
+        <button id="showAddFeishuBtn" class="btn-primary">＋ 添加表格链接</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Templates -->
+  <template id="folderItemTemplate">
+    <div class="list-item">
+      <div class="list-item-left">
+        <input type="radio" name="defaultFolder" class="folder-radio">
+        <span class="folder-name list-item-name"></span>
+      </div>
+      <div class="list-item-actions">
+        <button class="edit-item-btn edit-folder">编辑</button>
+        <button class="delete-btn delete-folder">×</button>
+      </div>
+    </div>
+  </template>
+
+  <template id="feishuItemTemplate">
+    <div class="list-item">
+      <div class="list-item-left">
+        <input type="radio" name="defaultFeishu" class="feishu-radio">
+        <div style="display: flex; flex-direction: column; margin-left: 8px; overflow: hidden;">
+          <span class="feishu-name" style="font-size: 14px; font-weight: 500;"></span>
+          <span class="feishu-link"
+            style="font-size: 12px; color: #999; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></span>
+        </div>
+      </div>
+      <div class="list-item-actions" style="position: relative;">
+        <button class="more-btn">
+          <svg viewBox="0 0 1024 1024" width="16" height="16">
+            <path
+              d="M456 232a56 56 0 1 0 112 0 56 56 0 1 0-112 0z m0 280a56 56 0 1 0 112 0 56 56 0 1 0-112 0z m0 280a56 56 0 1 0 112 0 56 56 0 1 0-112 0z"
+              fill="currentColor"></path>
+          </svg>
+        </button>
+        <div class="dropdown-menu">
+          <div class="dropdown-item edit-feishu">编辑链接</div>
+          <div class="dropdown-item open-feishu">打开链接</div>
+          <div class="dropdown-item delete-feishu" style="color: #FF4D4F;">删除</div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <footer>
+    <div class="footer-left">
+      <span>by 派大鑫</span>
+      <span class="divider">|</span>
+      <button class="donate-btn" id="donateBtn">捐赠</button>
+      <a style="font-weight: bold; color: #4c5259; text-decoration: none; padding-top: 1px;"
+        href="https://gwrdluzl9j9.feishu.cn/share/base/form/shrcnWHvl4VtyScRJA9zUtgL4Od" target="_blank">意见反馈</a>
+    </div>
+
+    <div class="footer-center">V0.0.5</div>
+
+    <div class="footer-right">
+      <a href="#" id="communityBtn" title="加入社群">
+        <img src="icons/feishu_group.svg" alt="Community" style="width: 18px; height: 18px;">
+      </a>
+      <a href="https://x.com/xin_pai88825" target="_blank" title="Twitter">
+        <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" fill="#000000">
+          <path
+            d="M778.41 96h141.142L611.2 448.427 973.952 928H689.92L467.456 637.141 212.906 928H71.68l329.813-376.96L53.504 96h291.243l201.088 265.856z m-49.535 747.52h78.208L302.25 176.043h-83.926z" />
+        </svg>
+      </a>
+      <a href="https://xhslink.com/m/AaDekDom7o2" target="_blank" title="小红书">
+        <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" fill="#000000">
+          <path
+            d="M53.888 0h916.224C999.8592 0 1024 24.1408 1024 53.888v916.224A53.888 53.888 0 0 1 970.112 1024H53.888A53.888 53.888 0 0 1 0 970.112V53.888C0 24.1408 24.1408 0 53.888 0z m319.5648 469.2736c-9.728 21.76-1.7408 32.4096 21.76 33.3824 8.1664 0.2048 16.3328 0 27.392 0-3.6864 8.5504-6.4 14.1824-8.9344 19.9936-7.5776 16.6912-15.744 33.2032-22.528 50.0736-5.632 13.5936 0 24.6528 14.3616 26.2144 20.0192 2.1248 40.2432 1.536 60.2624 1.536 2.1248 0 5.4272-2.5088 6.6048-4.6336 7.168-13.3888 13.9776-26.9824 21.5552-41.9328-5.248-0.5888-7.936-0.9728-10.88-0.9728-27.1872-0.5888-27.1872-0.768-14.9504-25.2416 1.536-3.072 3.0976-6.4 4.6592-9.4976 11.648-23.5008 23.3216-46.976 36.5312-73.3696-24.6784 1.3568-45.6704 2.5088-68.7872 3.8912 9.9072-26.3936 25.4464-53.5808 39.424-81.3312h-56.9088c-16.5376 33.792-34.0224 67.5328-49.5616 101.888zM97.8944 650.5728c44.8768-62.8992 42.752-203.6224 42.752-203.6224H80.7936c4.864 75.136-16.896 141.4912-16.896 143.8208 11.0592 19.4304 21.9392 38.8352 33.9968 59.8016z m139.7248-7.5776c0.384-86.1696 0.5888-189.44 0.5888-275.6096H181.248v262.9888H143.36l36.1216 47.744h34.4064s24.2944 0 23.7056-35.1232z m82.7904 4.4544c11.8528-34.3552 28.3648-70.8352 28.3648-70.8352s-18.0736-74.3424-13.7984-130.048h-56.1664c-0.384 105.7792 14.3872 177.024 41.6 200.8832z m123.1872 24.6528c8.7552-15.7184 16.7168-32 26.8288-51.8144H379.648c-8.3712 16.3072-17.8688 34.944-29.3376 57.856 30.3104 0 56.9344 0.1792 83.3536-0.2048 3.5072-0.2048 8.3712-2.9184 9.9072-5.8368z m232.0384 6.2208v-54.3488h-59.0848v-179.3536h35.968v-54.912h-131.584v55.7056h36.352v178.3552h-58.2912l-27.5968 54.528h204.2368z m270.1312-41.1648v-99.3792c0-33.3568-20.4032-43.0848-68.4032-42.88 0-13.2096-0.2048-52.608-0.4096-64.64-0.1792-40.5504-41.984-39.5776-41.984-39.5776h-45.2608l-0.384-23.296h-56.9344v23.296H695.04v54.912h36.736v49.1008h-55.3984v58.0352h56.96v124.6208h56.3456V551.936c27.776 0 53.248-0.384 78.5152 0.2048 12.6208 0.1792 19.4304 8.1408 19.8144 20.5568 0.5888 14.7712 0 57.4464 0 57.4464l-56.9344-0.1792 21.9648 47.1552h52.48s40.192 1.1776 40.192-39.9872z m-24.1152-190.0032c26.4448 0 40.8064-31.8208 22.528-51.0464-0.3584-0.5888-0.768-1.1776-1.3312-1.536-13.2352-12.6464-27.2128-8.5504-37.3248-2.1504-8.9344 5.632-14.1824 15.3344-14.1824 25.8048v28.928h30.3104z m-131.5584 47.5392h37.7088V445.44h-38.0928l0.384 49.28z" />
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Donation Modal -->
+  <div class="modal-overlay" id="donateModal">
+    <div class="modal-content">
+      <h3>🥚 请大鑫吃茶叶蛋</h3>
+      <img src="icons/zhifuma.jpg" alt="Donation QR Code">
+      <p class="help-text" style="text-align: center; margin-top: 12px;">感谢您的支持！</p>
+    </div>
+  </div>
+
+  <!-- Community Modal -->
+  <div class="modal-overlay" id="communityModal">
+    <div class="modal-content">
+      <h3>加入社群</h3>
+      <img src="icons/feishu_group.png" alt="Community QR Code">
+      <p class="help-text" style="text-align: center; margin-top: 12px;">扫码加入飞书交流群</p>
+    </div>
+  </div>
+  <!-- Eagle Token Modal -->
+  <div class="modal-overlay" id="eagleTokenModal">
+    <div class="modal-content">
+      <h3>设置 Eagle Token</h3>
+      <div class="form-group">
+        <label>Eagle Token</label>
+        <input type="text" id="eagleTokenInput" placeholder="粘贴 Eagle Token">
+        <div class="help-text">偏好设置 > 开发者选项 > 应用 Token</div>
+      </div>
+      <div class="btn-group">
+        <button class="btn-confirm" id="saveEagleTokenBtn">保存</button>
+        <button class="btn-cancel" id="cancelEagleTokenBtn">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feishu Credentials Modal -->
+  <div class="modal-overlay" id="feishuCredsModal">
+    <div class="modal-content">
+      <h3>设置飞书凭证</h3>
+      <div class="form-group">
+        <label>App ID</label>
+        <input type="text" id="feishuAppIdInput" placeholder="cli_...">
+      </div>
+      <div class="form-group">
+        <label>App Secret</label>
+        <input type="password" id="feishuAppSecretInput" placeholder="应用 Secret">
+      </div>
+      <div class="btn-group">
+        <button class="btn-confirm" id="saveFeishuCredsBtn">保存</button>
+        <button class="btn-cancel" id="cancelFeishuCredsBtn">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Folder Modal -->
+  <div class="modal-overlay" id="folderModal">
+    <div class="modal-content">
+      <h3 id="folderModalTitle">添加文件夹</h3>
+      <div class="form-group">
+        <label>文件夹名称</label>
+        <input type="text" id="folderModalInput" placeholder="输入文件夹名称">
+        <div class="help-text" style="color: #FF4D4F;">文件夹名称需要跟 Eagle文件夹名称一致，否则无法导入</div>
+      </div>
+      <div class="btn-group">
+        <button class="btn-confirm" id="saveFolderBtn">保存</button>
+        <button class="btn-cancel" id="cancelFolderBtn">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feishu Link Modal -->
+  <div class="modal-overlay" id="feishuLinkModal">
+    <div class="modal-content">
+      <h3 id="feishuLinkModalTitle">添加表格链接</h3>
+      <div class="form-group">
+        <label>名称</label>
+        <input type="text" id="feishuLinkNameInput" placeholder="名称 (例如: 默认表格)">
+        <!-- <input type="hidden" id="oldFeishuLinkName" value=""> -->
+      </div>
+      <div class="form-group">
+        <label>链接</label>
+        <input type="text" id="feishuLinkUrlInput" placeholder="粘贴多维表格链接">
+      </div>
+      <div class="btn-group">
+        <button class="btn-confirm" id="saveFeishuLinkBtn">保存</button>
+        <button class="btn-cancel" id="cancelFeishuLinkBtn">取消</button>
+      </div>
+    </div>
+  </div>
+  <div class="modal-overlay" id="tips">
+    <div class="modal-content">
+      <h3 id="tipsTitle">提示</h3>
+      <div class="form-group">
+        <div id="tipsMsg"></div>
+        <!-- <input type="hidden" id="oldFeishuLinkName" value=""> -->
+      </div>
+
+      <button class="btn-confirm" style="padding:10px 50px;" id="closeTipsBtn">关闭</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+  <script src="popup-collector.js"></script>
+</body>
+
+</html>

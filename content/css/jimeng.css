@@ -1,0 +1,127 @@
+.xhs-modal-wrapper-content {
+    background: white;
+    border-radius: 20px;
+    padding: 32px;
+    width: calc(90% - 64px);
+    max-width: 550px;
+    min-width: 350px;
+    text-align: center;
+    margin: 0 auto;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    transform: scale(0.95);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.xhs-modal-wrapper-overlay.show .xhs-modal-wrapper-content {
+    transform: scale(1);
+}
+
+.xhs-modal-wrapper-content h3 {
+    margin: 0 0 20px 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: #1F1F1F;
+}
+
+.xhs-modal-wrapper-tips {
+    padding: 10px;
+    overflow-wrap: anywhere;
+    line-height: 21px;
+    text-align: left;
+    color:#333;
+}
+
+.xhs-modal-wrapper-btn-group {
+    margin-top: 24px;
+}
+
+.xhs-modal-wrapper-btn-close {
+    background-color: #FF2442;
+    color: white;
+    border: none;
+    padding: 10px 50px;
+    border-radius: 10px;
+    cursor: pointer;
+    flex: 1;
+    font-weight: 500;
+    transition: background-color 0.2s;
+    box-shadow: 0 2px 6px rgba(255, 36, 66, 0.2);
+}
+
+.xhs-modal-wrapper-btn-close:hover {
+    background-color: #FF4D6A;
+}
+
+.haocai-jimeng-export-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 96px;
+    height: 32px;
+    padding: 0 12px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #FF2442 0%, #FF5E7A 100%);
+    color: #fff;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    box-shadow: 0 6px 16px rgba(255, 36, 66, 0.18);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.haocai-jimeng-export-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(255, 36, 66, 0.22);
+}
+
+.haocai-jimeng-export-btn.is-busy {
+    cursor: wait;
+    opacity: 0.78;
+    transform: none;
+    box-shadow: 0 4px 12px rgba(255, 36, 66, 0.16);
+}
+
+.haocai-jimeng-export-btn.is-success {
+    background: linear-gradient(135deg, #17B26A 0%, #32D583 100%);
+    box-shadow: 0 6px 16px rgba(23, 178, 106, 0.18);
+}
+
+.haocai-jimeng-export-btn__icon {
+    font-size: 14px;
+    line-height: 1;
+}
+
+.haocai-jimeng-export-btn__label {
+    white-space: nowrap;
+}
+
+.haocai-jimeng-export-host {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    pointer-events: none;
+}
+
+.haocai-jimeng-export-host .haocai-jimeng-export-btn {
+    pointer-events: auto;
+}
+
+.haocai-jimeng-workdetail-export-row {
+    margin-top: 12px;
+    width: 100%;
+    display: flex;
+}
+
+.haocai-jimeng-workdetail-export-row .haocai-jimeng-export-btn {
+    width: 100%;
+    height: 40px;
+    justify-content: center;
+    border-radius: 14px;
+}

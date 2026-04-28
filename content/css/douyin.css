@@ -1,0 +1,256 @@
+#hc-dy-toolbar,
+#hc-dy-toolbar *,
+#hc-dy-modal,
+#hc-dy-modal * {
+  box-sizing: border-box;
+}
+
+#hc-dy-toolbar {
+  position: fixed;
+  top: 96px;
+  right: 24px;
+  z-index: 2147483646;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+#hc-dy-toolbar {
+  display: none !important;
+}
+
+.hc-dy-action-group {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.hc-dy-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+  background: rgba(18, 18, 18, 0.72);
+  color: #fff;
+  min-height: 42px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+  backdrop-filter: blur(14px);
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    opacity 0.2s ease;
+  user-select: none;
+}
+
+.hc-dy-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(30, 30, 30, 0.82);
+}
+
+.hc-dy-btn:active {
+  transform: translateY(0);
+}
+
+.hc-dy-btn-primary {
+  background: linear-gradient(135deg, #ff2442 0%, #ff5b73 100%);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.hc-dy-btn-primary:hover {
+  background: linear-gradient(135deg, #ff3652 0%, #ff7388 100%);
+}
+
+.hc-dy-btn.is-busy {
+  cursor: progress;
+  opacity: 0.92;
+}
+
+.hc-dy-btn.is-error {
+  background: rgba(179, 38, 30, 0.92);
+}
+
+.hc-dy-btn-icon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+
+.hc-dy-btn-label {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.hc-dy-btn-split {
+  width: 42px;
+  padding: 0;
+}
+
+.hc-dy-btn-split svg {
+  width: 16px;
+  height: 16px;
+}
+
+.hc-dy-btn-split.is-active {
+  background: rgba(30, 30, 30, 0.9);
+}
+
+.hc-dy-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 180px;
+  display: none;
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  background: rgba(20, 20, 20, 0.92);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(16px);
+}
+
+.hc-dy-dropdown.is-open {
+  display: block;
+}
+
+.hc-dy-dropdown-item {
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #f5f5f5;
+  text-align: left;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1.4;
+  transition: background-color 0.2s ease;
+}
+
+.hc-dy-dropdown-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.hc-dy-dropdown-item.is-selected {
+  color: #ff8a9b;
+}
+
+#hc-dy-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(4px);
+}
+
+#hc-dy-modal.show {
+  display: flex;
+}
+
+.hc-dy-modal-panel {
+  width: min(100%, 560px);
+  max-height: min(80vh, 720px);
+  overflow-y: auto;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  background: #ffffff;
+  color: #1f1f1f;
+  padding: 28px;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.2);
+}
+
+.hc-dy-modal-title {
+  margin: 0 0 18px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.hc-dy-modal-message {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #f7f8fa;
+  color: #333;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.hc-dy-modal-message a {
+  color: #ff2442;
+  text-decoration: none;
+}
+
+.hc-dy-modal-message a:hover {
+  text-decoration: underline;
+}
+
+.hc-dy-modal-actions {
+  margin-top: 22px;
+  display: flex;
+}
+
+.hc-dy-modal-close {
+  appearance: none;
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  background: #ff2442;
+  color: #fff;
+  padding: 11px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.hc-dy-modal-close:hover {
+  background: #ff4d6a;
+  transform: translateY(-1px);
+}
+
+.hc-dy-modal-close:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 1280px) {
+  #hc-dy-toolbar {
+    top: 88px;
+    right: 16px;
+  }
+}
+
+@media (max-width: 720px) {
+  #hc-dy-toolbar {
+    top: 76px;
+    right: 12px;
+  }
+
+  .hc-dy-btn {
+    min-height: 40px;
+    padding: 0 12px;
+  }
+
+  .hc-dy-dropdown {
+    min-width: 160px;
+  }
+
+  .hc-dy-modal-panel {
+    padding: 22px 18px;
+    border-radius: 16px;
+  }
+}
